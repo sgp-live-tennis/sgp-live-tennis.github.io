@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Singapore Live Courts</title></head><body><script>
+(()=>{
+const EVENTS=['W35 Singapore','M25 Singapore'];
+const COURTS=['Court 1','Court 2','Court 3','Court 4','Court 5','Court 6','Court 7'];
+const API='https://api.itf-production.sports-data.stadion.io/custom/wttCompleteMatchList/';
+const FLAG='https://assetbank.itf-production.sports-data.stadion.io/Flag/Rounded/';
+const TZ='Asia/Singapore';
+const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date());
+const prev={};
+if(window.__sgpTimer)clearInterval(window.__sgpTimer);
+document.title='Singapore Live Courts';
+document.head.innerHTML='<meta charset="utf-8"><title>Singapore Live Courts</title><style>'+
+'*{box-sizing:border-box}html{font-size:calc(var(--z,1)*clamp(8px,1vw,40px))}html,body{margin:0;min-height:100%}body{background:radial-gradient(ellipse at top,#12324a 0%,#08131d 60%);color:#eef4f8;font-family:"Segoe UI",Roboto,Arial,sans-serif}'+
+'#top{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;padding:1rem 1.6rem;background:linear-gradient(90deg,#0d2638,#0a1a27);border-bottom:.25rem solid #c6f432}'+
+'#top .tag{background:#c6f432;color:#08131d;font-weight:800;letter-spacing:.08em;padding:.3rem .8rem;border-radius:.4rem;font-size:1.1rem;display:flex;align-items:center;gap:.5rem}'+
+'#top h1{margin:0;font-size:1.9rem;font-weight:700;letter-spacing:.02em}#top .sp{flex:1}#top .dt{font-size:1.1rem;color:#9fb3c4;text-align:right;line-height:1.3}#top .clk{font-size:2.2rem;font-weight:700;font-variant-numeric:tabular-nums}'+
+'#wrap{padding:1.2rem 1.4rem 3rem}.evbar{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;margin-bottom:1rem}'+
+'.ev{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:1rem;padding:1rem}'+
+'.evh{display:flex;align-items:center;gap:.8rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:.8rem;padding:.6rem 1rem}.evh img{height:3rem;background:#fff;border-radius:.5rem;padding:.25rem}'+
+'.evh .t{font-size:1.7rem;font-weight:700}.evh .s{font-size:.95rem;color:#9fb3c4}.evh .cnt{margin-left:.6rem;font-size:1rem;font-weight:700;color:#ff6b66;background:rgba(255,80,80,.12);padding:.3rem .8rem;border-radius:2rem}'+
+'.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,26rem),1fr));gap:1rem}@media (min-width:900px) and (min-aspect-ratio:4/3){.grid{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}}.eb{font-size:.8rem;font-weight:800;padding:.15rem .5rem;border-radius:.3rem;color:#fff;letter-spacing:.04em}.eb.w{background:#d63384}.eb.m{background:#2f7fd8}'+
+'.c{background:linear-gradient(180deg,#15324a,#102638);border-radius:.8rem;padding:.7rem .9rem;border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden}'+
+'.c:before{content:"";position:absolute;left:0;top:0;bottom:0;width:.35rem;background:#3a5568}'+
+'.c.idle{opacity:.55}.c.idle .rd{margin:.6rem 0 .2rem;font-size:1rem}.c.live:before{background:#ff4d47}.c.uoc:before{background:#f6a609}.c.done{opacity:.72}.c.done:before{background:#c6f432}'+
+'.c.live{box-shadow:0 0 0 1px rgba(255,77,71,.35),0 .4rem 1.4rem rgba(0,0,0,.35)}'+
+'.hd{display:flex;align-items:center;gap:.6rem;margin-bottom:.15rem}.ct{font-weight:800;font-size:1.2rem;white-space:nowrap}'+
+'.chip{margin-left:auto;font-size:.85rem;font-weight:800;letter-spacing:.05em;padding:.2rem .6rem;border-radius:2rem;background:rgba(255,255,255,.08);color:#c9d6e0;white-space:nowrap}'+
+'.live .chip{background:#ff4d47;color:#fff}.uoc .chip{background:#f6a609;color:#1b1300}.done .chip{background:rgba(198,244,50,.18);color:#c6f432}'+
+'.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#fff;margin-right:.35rem;vertical-align:middle;animation:pl 1.2s infinite}'+
+'@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}'+
+'.rd{font-size:.85rem;color:#8fa6b8;margin-bottom:.45rem}'+
+'.pl{display:flex;align-items:center;gap:.55rem;min-height:2.4rem;padding:.2rem 0}.pl+.pl{border-top:1px solid rgba(255,255,255,.06)}'+
+'.fl{width:1.55rem;height:1.55rem;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}'+
+'.nm{flex:1;min-width:0;font-size:1.2rem;line-height:1.2;overflow-wrap:anywhere}.nm b{text-transform:uppercase;font-weight:700}.sd{color:#8fa6b8;font-size:.85em}'+
+'.sv{width:.7rem;height:.7rem;border-radius:50%;background:#c6f432;flex:none;box-shadow:0 0 .5rem #c6f432}.nsv{width:.7rem;flex:none}'+
+'.win .nm{color:#c6f432}.lose .nm{color:#9fb3c4}'+
+'.sc{display:flex;gap:.3rem}.sc span{width:1.9rem;text-align:center;font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums}.sc span.lo{color:#7d93a5}.sc sup{font-size:.55em;margin-left:.05rem}'+
+'.pt{width:2.4rem;height:1.9rem;line-height:1.9rem;text-align:center;border-radius:.35rem;background:#c6f432;color:#08131d;font-weight:800;font-size:1.15rem;flex:none;transition:background .3s}'+
+'.pt.fl2{animation:fl2 1.2s}@keyframes fl2{0%{background:#fff}100%{background:#c6f432}}'+
+'.nx{margin-top:.45rem;padding-top:.4rem;border-top:1px dashed rgba(255,255,255,.12);font-size:.9rem;color:#a9bccb}'+
+'.nxh{display:flex;align-items:center;gap:.45rem;margin-bottom:.25rem}.nxh .lb{color:#c6f432;font-weight:800;letter-spacing:.05em}.nxh .tm{margin-left:auto;font-weight:700;color:#eef4f8;white-space:nowrap}'+
+'.nxp{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .4rem;line-height:1.3}.nxp .fl{width:1.05rem;height:1.05rem}.nxp .vs{color:#6d8496}.nxp .who{display:inline-flex;align-items:center;gap:.3rem}'+
+'#ft{background:#08131dcc;position:fixed;bottom:0;left:0;right:0;font-size:.8rem;color:#6d8496;padding:.4rem 1.6rem;text-align:right}'+
+''+'#zm{display:flex;gap:.4rem}#zm button{background:#16364d;color:#fff;border:1px solid #2c5470;border-radius:.4rem;font-size:1.1rem;font-weight:700;width:2.4rem;height:2.4rem;cursor:pointer}#zm button:hover{background:#c6f432;color:#08131d}</style>';
+document.body.innerHTML='<div id="top"><div class="tag"><span class="dot" style="background:#08131d"></span>LIVE</div><h1>Singapore &middot; Live Courts</h1><div class="sp"></div><div id="zm"><button data-z="-" title="Zoom out (-)">&minus;</button><button data-z="0" title="Fit to screen (F or 0)" style="width:auto;padding:0 .7rem">FIT</button><button data-z="+" title="Zoom in (+)">+</button></div><div class="dt"><div class="clk" id="clk"></div><div id="dte"></div></div></div><div id="wrap"></div><div id="ft"></div>';
+let Z=1,AUTO=true;try{const v=localStorage.getItem('sgpZoom');if(v&&v!=='auto'){Z=+v;AUTO=false}}catch(e){}
+const apply=()=>{document.documentElement.style.setProperty('--z',Z);const b=document.querySelector('#zm [data-z="0"]');if(b)b.textContent=AUTO?'FIT':Math.round(Z*100)+'%';};
+const setZ=z=>{AUTO=false;Z=Math.min(2.5,Math.max(.4,Math.round(z*20)/20));apply();try{localStorage.setItem('sgpZoom',Z)}catch(e){}};
+const fits=()=>document.documentElement.scrollHeight<=innerHeight+2;
+const fit=()=>{if(!AUTO)return;Z=1;apply();if(innerWidth<900)return;let n=0;if(fits()){while(n++<40&&Z<2.2){Z+=.05;apply();if(!fits()){Z-=.05;apply();break;}}}else{while(n++<40&&!fits()&&Z>.45){Z-=.03;apply();}}};
+const goAuto=()=>{AUTO=true;try{localStorage.setItem('sgpZoom','auto')}catch(e){}fit();};
+document.getElementById('zm').onclick=e=>{const d=e.target.closest('button')?.dataset.z;if(d)d==='+'?setZ(Z+.05):d==='-'?setZ(Z-.05):goAuto();};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='+'||e.key==='=')setZ(Z+.05);else if(e.key==='-'||e.key==='_')setZ(Z-.05);else if(e.key==='0'||e.key==='f')goAuto();});
+addEventListener('resize',()=>{clearTimeout(window.__sgpRz);window.__sgpRz=setTimeout(fit,200)});
+apply();
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pName=p=>{const pr=p.player?.person||{};const fn=(pr.firstName||'').trim(),ln=(pr.lastName||'').trim();if(ln)return '<span style="white-space:nowrap">'+(fn?esc(fn[0])+'.&nbsp;':'')+'<b>'+esc(ln)+'</b></span>';return esc(p.player?._name||'TBD');};
+const pFlag=(p,cl)=>{const c=p.player?.person?.country?.ISOcode;return c?'<img class="'+(cl||'fl')+'" src="'+FLAG+esc(c)+'" title="'+esc(c)+'">':'';};
+const side=sd=>sd.sidePlayer.map(p=>pFlag(p)).join('')+'<span class="nm">'+(sd.sidePlayer.map(pName).join(' / ')||'TBD')+(sd.seeding&&sd.seeding!=='0'?' <span class="sd">['+esc(sd.seeding)+']</span>':'')+'</span>';
+const st=m=>m.matchStatus?.stateType;
+const isIP=m=>st(m)==='live'&&m.matchStatus._name==='In Progress';
+const tmin=m=>{const x=/(\d{1,2}):(\d{2})/.exec(m.scheduleText||'');return x?(+x[1])*60+(+x[2]):null;};
+function card(court,ms){
+  const live=ms.filter(m=>st(m)==='live');
+  const pre=ms.filter(m=>st(m)==='pre').sort((a,b)=>(a._t??9999)-(b._t??9999)||a._ev.localeCompare(b._ev)||(a.orderInSchedule||0)-(b.orderInSchedule||0));
+  const cur=live[0]||pre[0];
+  if(!cur)return '';
+  const nx=pre.find(m=>m!==cur);
+  const s=st(cur),cls=s==='live'?(isIP(cur)?'live':'uoc'):'';
+  const chip=s==='live'?(isIP(cur)?'<span class="dot"></span>LIVE':esc((cur.matchStatus.displayName||cur.matchStatus._name||'On court').toUpperCase())):esc(cur.scheduleText||'Scheduled');
+  const nsets=Math.max(0,...cur.sides.map(x=>x.sideSets.length));
+  const sides=[...cur.sides].sort((a,b)=>a.sideOrder-b.sideOrder);
+  const rows=sides.map((sd,i)=>{
+    const ot=sides[1-i];
+    const srv=s==='live'&&cur.currentServerSideId===sd.id;
+    let sets='';for(let k=1;k<=nsets;k++){const x=sd.sideSets.find(z=>z.setNumber===k),y=ot?.sideSets.find(z=>z.setNumber===k);
+      const lo=x&&y&&k<nsets&&x.setScore<y.setScore;
+      sets+='<span class="'+(lo?'lo':'')+'">'+(x?x.setScore+(x.setTieBreakScore&&x.setScore<(y?.setScore||0)?'<sup>'+x.setTieBreakScore+'</sup>':''):'')+'</span>';}
+    let pt='';if(isIP(cur)&&sd.score!=null){const key=cur.id+sd.id;const ch=prev[key]!==undefined&&prev[key]!==sd.score;prev[key]=sd.score;pt='<span class="pt'+(ch?' fl2':'')+'">'+esc(sd.score)+'</span>';}
+    return '<div class="pl">'+(srv?'<span class="sv"></span>':'<span class="nsv"></span>')+side(sd)+'<span class="sc">'+sets+'</span>'+pt+'</div>';
+  }).join('');
+  const dur=cur.duration&&s!=='pre'&&!/^00:00/.test(cur.duration)?' &middot; '+(+cur.duration.slice(0,2))+'h '+cur.duration.slice(3,5)+'m':'';
+  const badge=m=>'<span class="eb '+(/^W/.test(m._ev)?'w':'m')+'">'+esc(m._ev.split(' ')[0])+'</span>';
+  const nxt=nx?'<div class="nx"><div class="nxh"><span class="lb">NEXT</span>'+badge(nx)+'<span class="tm">'+esc(nx.scheduleText||'')+'</span></div><div class="nxp">'+nx.sides.map(sd=>'<span class="who">'+sd.sidePlayer.map(p=>pFlag(p)).join('')+'<span>'+(sd.sidePlayer.map(pName).join(' / ')||'TBD')+'</span></span>').join('<span class="vs">v</span>')+'</div></div>':'';
+  return '<div class="c '+cls+'"><div class="hd"><span class="ct">'+esc(court)+'</span>'+badge(cur)+'<span class="chip">'+chip+'</span></div><div class="rd">'+esc((cur._drawDiscipline?._name||'')+' · '+(cur._drawName||'').replace(' Draw','')+' · '+(cur._roundName||''))+dur+'</div>'+rows+nxt+'</div>';
+}
+async function load(){
+  const now=new Date();
+  document.getElementById('clk').textContent=now.toLocaleTimeString('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+  document.getElementById('dte').textContent=now.toLocaleDateString('en-GB',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
+  try{
+    const j=await (await fetch(API+day(),{cache:'no-store'})).json();
+    const byCourt={};let bar='';
+    for(const ev of EVENTS){
+      const t=Object.values(j.data||{}).find(x=>x._name===ev);
+      if(!t){bar+='<div class="evh"><div class="t">'+esc(ev)+'</div><div class="s">&nbsp;No matches today</div></div>';continue;}
+      const all=Object.values(t.courts).flat();
+      const nLive=all.filter(isIP).length;
+      const logo=t.eventCategory?.images?.find(i=>i.description==='logo')?.url;
+      bar+='<div class="evh">'+(logo?'<img src="'+esc(logo)+'">':'')+'<div><div class="t">'+esc(ev)+'</div><div class="s">'+esc((t.surface?._name||'')+' · '+[...new Set(all.map(m=>(m._drawName||'').replace(' Draw','')))].join(' / '))+'</div></div>'+(nLive?'<div class="cnt">'+nLive+' LIVE</div>':'')+'</div>';
+      for(const [c,ms] of Object.entries(t.courts)){
+        let last=null;
+        [...ms].sort((a,b)=>(a.orderInSchedule||0)-(b.orderInSchedule||0)).forEach(m=>{const tt=tmin(m);m._t=tt??last;if(tt!=null)last=tt;m._ev=ev;(byCourt[c]=byCourt[c]||[]).push(m);});
+      }
+    }
+    const list=COURTS.map(c=>card(c,byCourt[c]||[])).filter(Boolean);const n=list.length;const cols=n<=1?1:n<=4?n:n<=6?3:4;const cards=list.join('');
+    document.getElementById('wrap').innerHTML='<div class="evbar">'+bar+'</div><div class="grid" style="--cols:'+cols+'">'+(cards||'<p style="font-size:1.4rem;color:#9fb3c4">No matches on court right now. Courts appear here as soon as matches are scheduled.</p>')+'</div>';fit();
+    document.getElementById('ft').textContent='Updated '+new Date().toLocaleTimeString('en-GB',{timeZone:TZ})+' | auto-refresh every 10s | '+(AUTO?'auto-fit':'zoom '+Math.round(Z*100)+'%')+' (keys + / - / F) | Source: World Tennis';
+  }catch(e){console.error(e);document.getElementById('ft').textContent='Retrying… ('+(e&&e.message||e)+')';}
+}
+load();window.__sgpTimer=setInterval(load,10000);
+})();
+
+</script></body></html>
