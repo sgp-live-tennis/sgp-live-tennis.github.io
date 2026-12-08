@@ -1,7 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Singapore Live Courts</title></head><body><script>
 (()=>{
-const EVENTS=['W35 Singapore','M25 Singapore'];
-const COURTS=['Court 1','Court 2','Court 3','Court 4','Court 5','Court 6','Court 7'];
+const EVENT_MATCH=/\bSingapore\b/i;
 const API='https://api.itf-production.sports-data.stadion.io/custom/wttCompleteMatchList/';
 const FLAG='https://assetbank.itf-production.sports-data.stadion.io/Flag/Rounded/';
 const TZ='Asia/Singapore';
@@ -18,7 +17,7 @@ document.head.innerHTML='<meta charset="utf-8"><title>Singapore Live Courts</tit
 '.ev{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:1rem;padding:1rem}'+
 '.evh{display:flex;align-items:center;gap:.8rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:.8rem;padding:.6rem 1rem}.evh img{height:3rem;background:#fff;border-radius:.5rem;padding:.25rem}'+
 '.evh .t{font-size:1.7rem;font-weight:700}.evh .s{font-size:.95rem;color:#9fb3c4}.evh .cnt{margin-left:.6rem;font-size:1rem;font-weight:700;color:#ff6b66;background:rgba(255,80,80,.12);padding:.3rem .8rem;border-radius:2rem}'+
-'.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,26rem),1fr));gap:1rem}@media (min-width:900px) and (min-aspect-ratio:4/3){.grid{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}}.eb{font-size:.8rem;font-weight:800;padding:.15rem .5rem;border-radius:.3rem;color:#fff;letter-spacing:.04em}.eb.w{background:#d63384}.eb.m{background:#2f7fd8}'+
+'.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,26rem),1fr));gap:1rem}@media (min-width:900px) and (min-aspect-ratio:4/3){.grid{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}}.eb{font-size:.8rem;font-weight:800;padding:.15rem .5rem;border-radius:.3rem;color:#fff;letter-spacing:.04em}.eb.w{background:#d63384}.eb.m{background:#2f7fd8}.eb.w2{background:#8e44c9}.eb.m2{background:#0f9b8e}'+
 '.c{background:linear-gradient(180deg,#15324a,#102638);border-radius:.8rem;padding:.7rem .9rem;border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden}'+
 '.c:before{content:"";position:absolute;left:0;top:0;bottom:0;width:.35rem;background:#3a5568}'+
 '.c.idle{opacity:.55}.c.idle .rd{margin:.6rem 0 .2rem;font-size:1rem}.c.live:before{background:#ff4d47}.c.uoc:before{background:#f6a609}.c.done{opacity:.72}.c.done:before{background:#c6f432}'+
@@ -59,6 +58,7 @@ const pFlag=(p,cl)=>{const c=p.player?.person?.country?.ISOcode;return c?'<img c
 const side=sd=>sd.sidePlayer.map(p=>pFlag(p)).join('')+'<span class="nm">'+(sd.sidePlayer.map(pName).join(' / ')||'TBD')+(sd.seeding&&sd.seeding!=='0'?' <span class="sd">['+esc(sd.seeding)+']</span>':'')+'</span>';
 const st=m=>m.matchStatus?.stateType;
 const isIP=m=>st(m)==='live'&&m.matchStatus._name==='In Progress';
+const fmtD=d=>d?new Date(d).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'}):'';
 const tmin=m=>{const x=/(\d{1,2}):(\d{2})/.exec(m.scheduleText||'');return x?(+x[1])*60+(+x[2]):null;};
 function card(court,ms){
   const live=ms.filter(m=>st(m)==='live');
@@ -80,7 +80,7 @@ function card(court,ms){
     return '<div class="pl">'+(srv?'<span class="sv"></span>':'<span class="nsv"></span>')+side(sd)+'<span class="sc">'+sets+'</span>'+pt+'</div>';
   }).join('');
   const dur=cur.duration&&s!=='pre'&&!/^00:00/.test(cur.duration)?' &middot; '+(+cur.duration.slice(0,2))+'h '+cur.duration.slice(3,5)+'m':'';
-  const badge=m=>'<span class="eb '+(/^W/.test(m._ev)?'w':'m')+'">'+esc(m._ev.split(' ')[0])+'</span>';
+  const badge=m=>'<span class="eb '+(/^W/.test(m._ev)?'w':'m')+(/^.(15|25)\b/.test(m._ev)&&/^W15|^M15/.test(m._ev)?'2':'')+'">'+esc(m._ev.split(' ')[0])+'</span>';
   const nxt=nx?'<div class="nx"><div class="nxh"><span class="lb">NEXT</span>'+badge(nx)+'<span class="tm">'+esc(nx.scheduleText||'')+'</span></div><div class="nxp">'+nx.sides.map(sd=>'<span class="who">'+sd.sidePlayer.map(p=>pFlag(p)).join('')+'<span>'+(sd.sidePlayer.map(pName).join(' / ')||'TBD')+'</span></span>').join('<span class="vs">v</span>')+'</div></div>':'';
   return '<div class="c '+cls+'"><div class="hd"><span class="ct">'+esc(court)+'</span>'+badge(cur)+'<span class="chip">'+chip+'</span></div><div class="rd">'+esc((cur._drawDiscipline?._name||'')+' · '+(cur._drawName||'').replace(' Draw','')+' · '+(cur._roundName||''))+dur+'</div>'+rows+nxt+'</div>';
 }
@@ -91,9 +91,9 @@ async function load(){
   try{
     const j=await (await fetch(API+day(),{cache:'no-store'})).json();
     const byCourt={};let bar='';
-    for(const ev of EVENTS){
-      const t=Object.values(j.data||{}).find(x=>x._name===ev);
-      if(!t){bar+='<div class="evh"><div class="t">'+esc(ev)+'</div><div class="s">&nbsp;No matches today</div></div>';continue;}
+    const evs=Object.values(j.data||{}).filter(x=>EVENT_MATCH.test(x._name||'')).sort((a,b)=>(a.startDate||'').localeCompare(b.startDate||'')||(a._name||'').localeCompare(b._name||''));
+    for(const t of evs){
+      const ev=t._name;
       const all=Object.values(t.courts).flat();
       const nLive=all.filter(isIP).length;
       const logo=t.eventCategory?.images?.find(i=>i.description==='logo')?.url;
@@ -103,8 +103,8 @@ async function load(){
         [...ms].sort((a,b)=>(a.orderInSchedule||0)-(b.orderInSchedule||0)).forEach(m=>{const tt=tmin(m);m._t=tt??last;if(tt!=null)last=tt;m._ev=ev;(byCourt[c]=byCourt[c]||[]).push(m);});
       }
     }
-    const list=COURTS.map(c=>card(c,byCourt[c]||[])).filter(Boolean);const n=list.length;const cols=n<=1?1:n<=4?n:n<=6?3:4;const cards=list.join('');
-    document.getElementById('wrap').innerHTML='<div class="evbar">'+bar+'</div><div class="grid" style="--cols:'+cols+'">'+(cards||'<p style="font-size:1.4rem;color:#9fb3c4">No matches on court right now. Courts appear here as soon as matches are scheduled.</p>')+'</div>';fit();
+    const list=Object.keys(byCourt).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(c=>card(c,byCourt[c])).filter(Boolean);const n=list.length;const cols=n<=1?1:n<=4?n:n<=6?3:n<=8?4:5;const cards=list.join('');
+    document.getElementById('wrap').innerHTML='<div class="evbar">'+bar+'</div><div class="grid" style="--cols:'+cols+'">'+(cards||'<p style="font-size:1.4rem;color:#9fb3c4">No Singapore matches on court right now. Courts appear here as soon as matches are scheduled.</p>')+'</div>';fit();
     document.getElementById('ft').textContent='Updated '+new Date().toLocaleTimeString('en-GB',{timeZone:TZ})+' | auto-refresh every 10s | '+(AUTO?'auto-fit':'zoom '+Math.round(Z*100)+'%')+' (keys + / - / F) | Source: World Tennis';
   }catch(e){console.error(e);document.getElementById('ft').textContent='Retrying… ('+(e&&e.message||e)+')';}
 }
