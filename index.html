@@ -45,12 +45,12 @@ document.body.innerHTML='<div id="top"><div class="tag"><span class="dot" style=
 let Z=1,AUTO=true;try{const v=localStorage.getItem('sgpZoom');if(v&&v!=='auto'){Z=+v;AUTO=false}}catch(e){}
 const apply=()=>{document.documentElement.style.setProperty('--z',Z);const b=document.querySelector('#zm [data-z="0"]');if(b)b.textContent=AUTO?'FIT':Math.round(Z*100)+'%';};
 const setZ=z=>{AUTO=false;Z=Math.min(2.5,Math.max(.4,Math.round(z*20)/20));apply();try{localStorage.setItem('sgpZoom',Z)}catch(e){}};
-const fits=()=>document.documentElement.scrollHeight<=innerHeight+2;
-const fit=()=>{if(!AUTO)return;Z=1;apply();if(innerWidth<900)return;let n=0;if(fits()){while(n++<40&&Z<2.2){Z+=.05;apply();if(!fits()){Z-=.05;apply();break;}}}else{while(n++<40&&!fits()&&Z>.45){Z-=.03;apply();}}};
+const fits=()=>document.documentElement.scrollHeight<=innerHeight+2&&document.documentElement.scrollWidth<=innerWidth+1&&[...document.querySelectorAll('.c,.evh,#top')].every(e=>e.scrollWidth<=e.clientWidth+1);
+const fit=()=>{if(!AUTO)return;Z=1;apply();let n=0;if(innerWidth<900){while(n++<30&&!(document.documentElement.scrollWidth<=innerWidth+1&&[...document.querySelectorAll('.c')].every(e=>e.scrollWidth<=e.clientWidth+1))&&Z>.6){Z-=.05;apply();}return;}if(fits()){while(n++<40&&Z<2.2){Z+=.05;apply();if(!fits()){Z-=.05;apply();break;}}}else{while(n++<40&&!fits()&&Z>.45){Z-=.03;apply();}}};
 const goAuto=()=>{AUTO=true;try{localStorage.setItem('sgpZoom','auto')}catch(e){}fit();};
 document.getElementById('zm').onclick=e=>{const d=e.target.closest('button')?.dataset.z;if(d)d==='+'?setZ(Z+.05):d==='-'?setZ(Z-.05):goAuto();};
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='+'||e.key==='=')setZ(Z+.05);else if(e.key==='-'||e.key==='_')setZ(Z-.05);else if(e.key==='0'||e.key==='f')goAuto();});
-addEventListener('resize',()=>{clearTimeout(window.__sgpRz);window.__sgpRz=setTimeout(fit,200)});
+addEventListener('resize',()=>{clearTimeout(window.__sgpRz);window.__sgpRz=setTimeout(()=>{const g=document.querySelector('.grid');if(g){const n=g.children.length,ar=innerWidth/Math.max(1,innerHeight);g.style.setProperty('--cols',Math.max(1,Math.min(n,Math.max(Math.min(n,2),Math.round(Math.sqrt(n*ar/1.7))))));}fit();},200)});
 apply();
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pName=p=>{const pr=p.player?.person||{};const fn=(pr.firstName||'').trim(),ln=(pr.lastName||'').trim();if(ln)return '<span style="white-space:nowrap">'+(fn?esc(fn[0])+'.&nbsp;':'')+'<b>'+esc(ln)+'</b></span>';return esc(p.player?._name||'TBD');};
@@ -103,7 +103,7 @@ async function load(){
         [...ms].sort((a,b)=>(a.orderInSchedule||0)-(b.orderInSchedule||0)).forEach(m=>{const tt=tmin(m);m._t=tt??last;if(tt!=null)last=tt;m._ev=ev;(byCourt[c]=byCourt[c]||[]).push(m);});
       }
     }
-    const list=Object.keys(byCourt).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(c=>card(c,byCourt[c])).filter(Boolean);const n=list.length;const cols=n<=1?1:n<=4?n:n<=6?3:n<=8?4:5;const cards=list.join('');
+    const list=Object.keys(byCourt).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(c=>card(c,byCourt[c])).filter(Boolean);const n=list.length;const ar=innerWidth/Math.max(1,innerHeight);const cols=Math.max(1,Math.min(n,Math.max(Math.min(n,2),Math.round(Math.sqrt(n*ar/1.7)))));const cards=list.join('');
     document.getElementById('wrap').innerHTML='<div class="evbar">'+bar+'</div><div class="grid" style="--cols:'+cols+'">'+(cards||'<p style="font-size:1.4rem;color:#9fb3c4">No Singapore matches on court right now. Courts appear here as soon as matches are scheduled.</p>')+'</div>';fit();
     document.getElementById('ft').textContent='Updated '+new Date().toLocaleTimeString('en-GB',{timeZone:TZ})+' | auto-refresh every 10s | '+(AUTO?'auto-fit':'zoom '+Math.round(Z*100)+'%')+' (keys + / - / F) | Source: World Tennis';
   }catch(e){console.error(e);document.getElementById('ft').textContent='Retrying… ('+(e&&e.message||e)+')';}
