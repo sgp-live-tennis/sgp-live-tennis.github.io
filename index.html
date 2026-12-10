@@ -89,7 +89,7 @@ function card(court,ms){
   }).join('');
   const dur=cur.duration&&s!=='pre'&&!/^00:00/.test(cur.duration)?' &middot; '+(+cur.duration.slice(0,2))+'h '+cur.duration.slice(3,5)+'m':'';
   const badge=m=>'<span class="eb '+(/^W/.test(m._ev)?'w':'m')+(/^.(15|25)\b/.test(m._ev)&&/^W15|^M15/.test(m._ev)?'2':'')+'">'+esc(m._ev.split(' ')[0])+'</span>';
-  const nxt=nx?'<div class="nx"><div class="nxh"><span class="lb">NEXT</span>'+badge(nx)+'<span class="tm">'+esc(nx.scheduleText||'')+'</span></div><div class="nxp">'+nx.sides.map(sd=>'<span class="who">'+sd.sidePlayer.map(p=>pFlag(p)).join('')+'<span>'+(sd.sidePlayer.map(pName).join(' / ')||'TBD')+'</span></span>').join('<span class="vs">v</span>')+'</div></div>':'';
+  const nxt=nx?'<div class="nx"><div class="nxh"><span class="lb">NEXT</span>'+badge(nx)+'<span class="tm">'+esc(nx.scheduleText||'')+'</span></div><div class="nxp">'+nx.sides.map(sd=>'<span class="who">'+sd.sidePlayer.map(p=>pFlag(p)).join('')+'<span>'+(sd.sidePlayer.map(pName).join(' / ')||'TBD')+'</span></span>').join('<span class="vs">v</span>')+(umpFor(nx)?'<span style="color:#cfdbe5;font-weight:600">(Umpire: '+esc(umpFor(nx))+')</span>':'')+'</div></div>':'';
   return '<div class="c '+cls+'"><div class="hd"><span class="ct">'+esc(court)+'</span>'+badge(cur)+'<span class="chip">'+chip+'</span></div><div class="rd">'+esc((cur._drawDiscipline?._name||'')+' · '+(cur._drawName||'').replace(' Draw','')+' · '+(cur._roundName||''))+dur+'</div>'+umpHtml(cur)+rows+nxt+'</div>';
 }
 async function loadLive(){
