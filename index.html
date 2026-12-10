@@ -27,7 +27,7 @@ document.head.innerHTML='<meta charset="utf-8"><title>Singapore Live Courts</tit
 '.live .chip{background:#ff4d47;color:#fff}.uoc .chip{background:#f6a609;color:#1b1300}.done .chip{background:rgba(198,244,50,.18);color:#c6f432}'+
 '.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#fff;margin-right:.35rem;vertical-align:middle;animation:pl 1.2s infinite}'+
 '@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}'+
-'.rd{font-size:.85rem;color:#8fa6b8;margin-bottom:.45rem}'+
+'.rd{font-size:.85rem;color:#8fa6b8;margin-bottom:.45rem}.um{font-size:.85rem;color:#cfdbe5;margin:-.2rem 0 .4rem;font-weight:600}.um span{font-size:.7rem;font-weight:800;letter-spacing:.06em;color:#08131d;background:#9fb3c4;border-radius:.25rem;padding:.05rem .35rem;margin-right:.3rem}'+
 '.pl{display:flex;align-items:center;gap:.55rem;min-height:2.4rem;padding:.2rem 0}.pl+.pl{border-top:1px solid rgba(255,255,255,.06)}'+
 '.fl{width:1.55rem;height:1.55rem;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}'+
 '.nm{flex:1;min-width:0;font-size:1.2rem;line-height:1.2;overflow-wrap:anywhere}.nm b{text-transform:uppercase;font-weight:700}.sd{color:#8fa6b8;font-size:.85em}'+
@@ -61,6 +61,13 @@ const st=m=>m.matchStatus?.stateType;
 const isIP=m=>st(m)==='live'&&m.matchStatus._name==='In Progress';
 const fmtD=d=>d?new Date(d).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'}):'';
 const tmin=m=>{const x=/(\d{1,2}):(\d{2})/.exec(m.scheduleText||'');return x?(+x[1])*60+(+x[2]):null;};
+let UMP=[];
+const nrm=x=>(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'');
+async function loadUmp(){try{const r=await fetch('umpires.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const u=await r.json();if(Array.isArray(u))UMP=u;}}catch(e){}}
+const umpFor=m=>{const sn=m.sides.flatMap(sd=>sd.sidePlayer.map(p=>nrm(p.player?.person?.lastName||p.player?._name))).filter(Boolean);
+  const u=UMP.find(u=>(!u.date||u.date===m.dateStartLocal)&&Array.isArray(u.players)&&u.players.length&&u.players.every(x=>{const n=nrm(x);return n.length>1&&sn.some(y=>y===n||(n.length>3&&(y.includes(n)||n.includes(y))));}));
+  return u?u.umpire:'';};
+const umpHtml=m=>{const u=umpFor(m);return u?'<div class="um"><span>UMPIRE</span> '+esc(u)+'</div>':'';};
 function card(court,ms){
   const live=ms.filter(m=>st(m)==='live');
   const pre=ms.filter(m=>st(m)==='pre').sort((a,b)=>(a._t??9999)-(b._t??9999)||a._ev.localeCompare(b._ev)||(a.orderInSchedule||0)-(b.orderInSchedule||0));
@@ -83,7 +90,7 @@ function card(court,ms){
   const dur=cur.duration&&s!=='pre'&&!/^00:00/.test(cur.duration)?' &middot; '+(+cur.duration.slice(0,2))+'h '+cur.duration.slice(3,5)+'m':'';
   const badge=m=>'<span class="eb '+(/^W/.test(m._ev)?'w':'m')+(/^.(15|25)\b/.test(m._ev)&&/^W15|^M15/.test(m._ev)?'2':'')+'">'+esc(m._ev.split(' ')[0])+'</span>';
   const nxt=nx?'<div class="nx"><div class="nxh"><span class="lb">NEXT</span>'+badge(nx)+'<span class="tm">'+esc(nx.scheduleText||'')+'</span></div><div class="nxp">'+nx.sides.map(sd=>'<span class="who">'+sd.sidePlayer.map(p=>pFlag(p)).join('')+'<span>'+(sd.sidePlayer.map(pName).join(' / ')||'TBD')+'</span></span>').join('<span class="vs">v</span>')+'</div></div>':'';
-  return '<div class="c '+cls+'"><div class="hd"><span class="ct">'+esc(court)+'</span>'+badge(cur)+'<span class="chip">'+chip+'</span></div><div class="rd">'+esc((cur._drawDiscipline?._name||'')+' · '+(cur._drawName||'').replace(' Draw','')+' · '+(cur._roundName||''))+dur+'</div>'+rows+nxt+'</div>';
+  return '<div class="c '+cls+'"><div class="hd"><span class="ct">'+esc(court)+'</span>'+badge(cur)+'<span class="chip">'+chip+'</span></div><div class="rd">'+esc((cur._drawDiscipline?._name||'')+' · '+(cur._drawName||'').replace(' Draw','')+' · '+(cur._roundName||''))+dur+'</div>'+umpHtml(cur)+rows+nxt+'</div>';
 }
 async function loadLive(){
   const now=new Date();
@@ -126,7 +133,7 @@ function resultRow(m){
     return '<div class="pl '+(win?'w1':lose?'l1':'')+'"><span class="ck">'+(win?'✓':'')+'</span>'+side(sd)+'<span class="sc">'+sets+'</span></div>';}).join('');
   const dur=m.duration&&!/^00:00/.test(m.duration)?(+m.duration.slice(0,2))+'h '+m.duration.slice(3,5)+'m':'';
   const badge='<span class="eb '+(/^W/.test(m._ev)?'w':'m')+(/^[WM]15\b/.test(m._ev)?'2':'')+'">'+esc(m._ev.split(' ')[0])+'</span>';
-  return '<div class="r"><div class="rh">'+badge+'<span>'+esc((m._drawName||'').replace(' Draw','')+' · '+(m._roundName||'')+' · '+(m.court?._name||''))+(dur?' · '+dur:'')+'</span>'+(special?'<span class="st2">'+esc(special.toUpperCase())+'</span>':'')+'</div>'+rows+'</div>';
+  return '<div class="r"><div class="rh">'+badge+'<span>'+esc((m._drawName||'').replace(' Draw','')+' · '+(m._roundName||'')+' · '+(m.court?._name||''))+(dur?' · '+dur:'')+'</span>'+(special?'<span class="st2">'+esc(special.toUpperCase())+'</span>':'')+'</div>'+umpHtml(m)+rows+'</div>';
 }
 async function loadResults(){
   const today=day();
@@ -152,7 +159,7 @@ async function load(){
   document.getElementById('clk').textContent=now.toLocaleTimeString('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
   document.getElementById('dte').textContent=now.toLocaleDateString('en-GB',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
   if(busy)return;busy=true;
-  try{ if(VIEW==='live') await loadLive(); else if(RDATE===day()||!cache[RDATE]||!document.querySelector('.rgrid')) await loadResults(); }
+  try{ await loadUmp(); if(VIEW==='live') await loadLive(); else if(RDATE===day()||!cache[RDATE]||!document.querySelector('.rgrid')) await loadResults(); }
   catch(e){console.error(e);document.getElementById('ft').textContent='Retrying… ('+(e&&e.message||e)+')';}
   finally{busy=false;}
 }
