@@ -65,7 +65,7 @@ let UMP=[];
 const nrm=x=>(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'');
 async function loadUmp(){try{const r=await fetch('umpires.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const u=await r.json();if(Array.isArray(u))UMP=u;}}catch(e){}}
 const umpFor=m=>{const sn=m.sides.flatMap(sd=>sd.sidePlayer.map(p=>nrm(p.player?.person?.lastName||p.player?._name))).filter(Boolean);
-  const u=UMP.find(u=>(!u.date||u.date===m.dateStartLocal)&&Array.isArray(u.players)&&u.players.length&&u.players.every(x=>{const n=nrm(x);return n.length>1&&sn.some(y=>y===n||(n.length>3&&(y.includes(n)||n.includes(y))));}));
+  const u=UMP.find(u=>(!u.date||u.date===m.dateStartLocal)&&Array.isArray(u.players)&&u.players.length&&((u.players.length>2)===m.sides.some(sd=>sd.sidePlayer.length>1))&&u.players.every(x=>{const n=nrm(x);return n.length>1&&sn.some(y=>y===n||(n.length>3&&(y.includes(n)||n.includes(y))));}));
   return u?u.umpire:'';};
 const umpHtml=m=>{const u=umpFor(m);return '<div class="um"><span>UMPIRE</span> '+(u?esc(u):'<i style="opacity:.6;font-weight:500">Not assigned</i>')+'</div>';};
 function card(court,ms){
