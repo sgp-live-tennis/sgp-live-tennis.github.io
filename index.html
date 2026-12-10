@@ -58,7 +58,7 @@ const pName=p=>{const pr=p.player?.person||{};const fn=(pr.firstName||'').trim()
 const pFlag=(p,cl)=>{const c=p.player?.person?.country?.ISOcode;return c?'<img class="'+(cl||'fl')+'" src="'+FLAG+esc(c)+'" title="'+esc(c)+'">':'';};
 const side=sd=>sd.sidePlayer.map(p=>pFlag(p)).join('')+'<span class="nm">'+(sd.sidePlayer.map(pName).join(' / ')||'TBD')+(sd.seeding&&sd.seeding!=='0'?' <span class="sd">['+esc(sd.seeding)+']</span>':'')+'</span>';
 const st=m=>m.matchStatus?.stateType;
-const isIP=m=>st(m)==='live'&&m.matchStatus._name==='In Progress';
+const isIP=m=>st(m)==='live'&&(/progress/i.test(m.matchStatus?._name||'')||/^live$/i.test(m.matchStatus?.displayName||'')||m.sides.some(sd=>sd.score!=null&&sd.score!==''));
 const fmtD=d=>d?new Date(d).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'}):'';
 const tmin=m=>{const x=/(\d{1,2}):(\d{2})/.exec(m.scheduleText||'');return x?(+x[1])*60+(+x[2]):null;};
 let UMP=[];
