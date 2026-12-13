@@ -69,7 +69,7 @@ const umpFor=m=>{const sn=m.sides.flatMap(sd=>sd.sidePlayer.map(p=>nrm(p.player?
   return u?u.umpire:'';};
 const umpHtml=m=>{const u=umpFor(m);return '<div class="um"><span>UMPIRE</span> '+(u?esc(u):'<i style="opacity:.6;font-weight:500">Not assigned</i>')+'</div>';};
 function card(court,ms){
-  const live=ms.filter(m=>st(m)==='live');
+  const lr=m=>/stopp|suspend|interrupt/i.test(m.matchStatus?._name||'')?0:isIP(m)?2:1;const live=ms.filter(m=>st(m)==='live').sort((a,b)=>(lr(b)-lr(a))||((b.orderInSchedule||0)-(a.orderInSchedule||0)));
   const pre=ms.filter(m=>st(m)==='pre').sort((a,b)=>(a._t??9999)-(b._t??9999)||a._ev.localeCompare(b._ev)||(a.orderInSchedule||0)-(b.orderInSchedule||0));
   const cur=live[0]||pre[0];
   if(!cur)return '';
