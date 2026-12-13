@@ -42,5 +42,11 @@
 {"date":"2026-12-12","court":"Court 3","players":["Naito","Lu"],"umpire":"H. Sekar Pandansari"},
 {"date":"2026-12-12","court":"Court 1","players":["Tsao","Yuan","Arakawa","Ito"],"umpire":"H. Vo"},
 {"date":"2026-12-13","court":"Court 1","players":["Oh","Ogura"],"umpire":"S. Hassani"},
-{"date":"2026-12-13","court":"Court 3","players":["Naito","Ito"],"umpire":"A. Syed"}
+{"date":"2026-12-13","court":"Court 3","players":["Naito","Ito"],"umpire":"A. Syed"},
+{"date":"2026-12-13","court":"Court 2","players":["Matsuoka","Raditya"],"umpire":"H. Jafarbeigy"},
+{"date":"2026-12-13","court":"Court 5","players":["Lee","Keremedchiev"],"umpire":"H. Sekar Pandansari"},
+{"date":"2026-12-13","court":"Court 7","players":["Chen","Ong"],"umpire":"E. Rahmat Mulyana"},
+{"date":"2026-12-13","court":"Court 2","players":["Ng","Li"],"umpire":"W. Doosanthia"},
+{"date":"2026-12-13","court":"Court 5","players":["Dong","Rai"],"umpire":"W. Nur"},
+{"date":"2026-12-13","court":"Court 7","players":["Sodeyama","Lee"],"umpire":"J. Putra Ari Sutejo"}
 ]
