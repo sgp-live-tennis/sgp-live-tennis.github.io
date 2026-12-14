@@ -65,5 +65,12 @@
 {"date":"2026-12-13","court":"Court 3","players":["Hobbs","Minakata"],"umpire":"E. Rahmat Mulyana"},
 {"date":"2026-12-13","court":"Court 5","players":["Nithithananont","Jeong"],"umpire":"H. Sekar Pandansari"},
 {"date":"2026-12-13","court":"Court 6","players":["Hadzialijagic","Lu"],"umpire":"W. Nur"},
-{"date":"2026-12-13","hideCourt":"Court 1"}
+{"date":"2026-12-13","hideCourt":"Court 1"},
+{"date":"2026-12-14","court":"Court 1","players":["Wang","Woo"],"umpire":"H. Jafarbeigy"},
+{"date":"2026-12-14","court":"Court 2","players":["Statham","Ganta"],"umpire":"S. Hassani"},
+{"date":"2026-12-14","court":"Court 3","players":["Matsuoka","Nakajima"],"umpire":"H. Vo"},
+{"date":"2026-12-14","court":"Court 5","players":["Shroff","Lee"],"umpire":"H. Sekar Pandansari"},
+{"date":"2026-12-14","court":"Court 7","players":["Kang","Chen"],"umpire":"W. Nur"},
+{"date":"2026-12-14","court":"Court 1","players":["Abdul Hazli","Fitzpatrick"],"umpire":"A. Syed"},
+{"date":"2026-12-14","court":"Court 3","players":["Lee","Li"],"umpire":"E. Rahmat Mulyana"}
 ]
