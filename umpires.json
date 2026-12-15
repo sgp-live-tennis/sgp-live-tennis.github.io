@@ -99,5 +99,6 @@
 {"date":"2026-12-15","court":"Court 1","players":["Chang","Gogineni","Alam","Mehrotra"],"umpire":"A. Syed"},
 {"date":"2026-12-15","court":"Court 2","players":["Wu","Danilova"],"umpire":"H. Sekar Pandansari"},
 {"date":"2026-12-15","court":"Court 3","players":["Aikawa","Messerli"],"umpire":"W. Nur"},
-{"date":"2026-12-15","court":"Court 7","players":["Car","Matsuoka","Abdul Hazli","Host"],"umpire":"H. Vo"}
+{"date":"2026-12-15","court":"Court 7","players":["Car","Matsuoka","Abdul Hazli","Host"],"umpire":"H. Vo"},
+{"date":"2026-12-15","court":"Court 6","players":["Funk","Mueller","Koizumi","Taka"],"umpire":"E. Rahmat Mulyana"}
 ]
