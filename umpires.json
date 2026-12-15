@@ -80,5 +80,13 @@
 {"date":"2026-12-14","court":"Court 2","players":["Thakkar","Rai"],"umpire":"H. Jafarbeigy"},
 {"date":"2026-12-14","court":"Court 3","players":["Inui","Minakata"],"umpire":"S. Hassani"},
 {"date":"2026-12-14","court":"Court 5","players":["Lee","Hadzialijagic"],"umpire":"W. Nur"},
-{"date":"2026-12-14","court":"Court 7","players":["Anugonda","Bhandari"],"umpire":"H. Sekar Pandansari"}
+{"date":"2026-12-14","court":"Court 7","players":["Anugonda","Bhandari"],"umpire":"H. Sekar Pandansari"},
+{"date":"2026-12-15","court":"Court 1","players":["Weber","Taka"],"umpire":"H. Jafarbeigy"},
+{"date":"2026-12-15","court":"Court 2","players":["Alam","Mukund"],"umpire":"E. Rahmat Mulyana"},
+{"date":"2026-12-15","court":"Court 3","players":["Nishiwaki","Matsuoka"],"umpire":"W. Nur"},
+{"date":"2026-12-15","court":"Court 6","players":["Chen","Nakao"],"umpire":"J. Putra Ari Sutejo"},
+{"date":"2026-12-15","court":"Court 7","players":["Gogineni","Mehrotra"],"umpire":"S. Hassani"},
+{"date":"2026-12-15","court":"Court 3","players":["Tan","Lee"],"umpire":"A. Syed"},
+{"date":"2026-12-15","court":"Court 6","players":["Taguchi","Chen"],"umpire":"W. Doosanthia"},
+{"date":"2026-12-15","court":"Court 7","players":["Suksumrarn","Inui"],"umpire":"H. Vo"}
 ]
