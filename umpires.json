@@ -105,5 +105,12 @@
 {"date":"2026-12-15","court":"Court 3","players":["Lu","Oh","Sakagawa","Wong"],"umpire":"S. Hassani"},
 {"date":"2026-12-15","court":"Court 6","players":["Apisah","Shin","Jani","Shroff"],"umpire":"H. Vo"},
 {"date":"2026-12-15","court":"Court 7","players":["Hobbs","Sharma","Inui","Taguchi"],"umpire":"J. Putra Ari Sutejo"},
-{"date":"2026-12-15","court":"Court 2","players":["Bhandari","Chen","Chen","Sodeyama"],"umpire":"W. Doosanthia"}
+{"date":"2026-12-15","court":"Court 2","players":["Bhandari","Chen","Chen","Sodeyama"],"umpire":"W. Doosanthia"},
+{"date":"2026-12-16","court":"Court 1","players":["Ng","Jani"],"umpire":"W. Doosanthia"},
+{"date":"2026-12-16","court":"Court 2","players":["Jeong","Jimenez"],"umpire":"H. Jafarbeigy"},
+{"date":"2026-12-16","court":"Court 3","players":["Lee","Mueller"],"umpire":"A. Syed"},
+{"date":"2026-12-16","court":"Court 6","players":["Uchijima","Wang"],"umpire":"H. Sekar Pandansari"},
+{"date":"2026-12-16","court":"Court 7","players":["Thakkar","Shao"],"umpire":"J. Putra Ari Sutejo"},
+{"date":"2026-12-16","court":"Court 3","players":["Marterer","Barki"],"umpire":"H. Vo"},
+{"date":"2026-12-16","court":"Court 6","players":["Statham","Chang"],"umpire":"S. Hassani"}
 ]
