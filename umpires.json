@@ -150,5 +150,16 @@
 {"date":"2026-12-17","court":"Court 3","players":["Koizumi","Taka","Lu","Oh"],"umpire":"H. Sekar Pandansari"},
 {"date":"2026-12-17","court":"Court 7","players":["Da Costa","Zapp","Alcantara","Jeong"],"umpire":"A. Syed"},
 {"date":"2026-12-17","court":"Court 1","players":["Hong","Kang","Shao","Shek"],"umpire":"H. Vo"},
-{"date":"2026-12-17","court":"Court 3","players":["Aikawa","Arakawa","Chen","Sodeyama"],"umpire":"W. Nur"}
+{"date":"2026-12-17","court":"Court 3","players":["Aikawa","Arakawa","Chen","Sodeyama"],"umpire":"W. Nur"},
+{"date":"2026-12-18","court":"Court 1","players":["Marterer","Car"],"umpire":"A. Syed"},
+{"date":"2026-12-18","court":"Court 2","players":["Gogineni","Lee"],"umpire":"S. Hassani"},
+{"date":"2026-12-18","court":"Court 3","players":["Aikawa","Shao"],"umpire":"H. Jafarbeigy"},
+{"date":"2026-12-18","court":"Court 5","players":["Shek","Yang"],"umpire":"W. Nur"},
+{"date":"2026-12-18","court":"Court 7","players":["Inui","Chang"],"umpire":"W. Doosanthia"},
+{"date":"2026-12-18","court":"Court 1","players":["Lin","Hong"],"umpire":"E. Rahmat Mulyana"},
+{"date":"2026-12-18","court":"Court 2","players":["Bailly","Mukund"],"umpire":"H. Vo"},
+{"date":"2026-12-18","court":"Court 3","players":["Tsao","Danilova"],"umpire":"H. Sekar Pandansari"},
+{"date":"2026-12-18","court":"Court 1","players":["Chang","Gogineni","Koizumi","Taka"],"umpire":"J. Putra Ari Sutejo"},
+{"date":"2026-12-18","court":"Court 2","players":["Apisah","Shin","Shao","Shek"],"umpire":"W. Nur"},
+{"date":"2026-12-18","court":"Court 3","players":["Inui","Taguchi","Alcantara","Jeong"],"umpire":"S. Hassani"}
 ]
