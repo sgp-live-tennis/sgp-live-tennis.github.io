@@ -161,5 +161,11 @@
 {"date":"2026-12-18","court":"Court 3","players":["Tsao","Danilova"],"umpire":"H. Sekar Pandansari"},
 {"date":"2026-12-18","court":"Court 1","players":["Chang","Gogineni","Koizumi","Taka"],"umpire":"J. Putra Ari Sutejo"},
 {"date":"2026-12-18","court":"Court 2","players":["Apisah","Shin","Shao","Shek"],"umpire":"W. Nur"},
-{"date":"2026-12-18","court":"Court 3","players":["Inui","Taguchi","Alcantara","Jeong"],"umpire":"S. Hassani"}
+{"date":"2026-12-18","court":"Court 3","players":["Inui","Taguchi","Alcantara","Jeong"],"umpire":"S. Hassani"},
+{"date":"2026-12-19","court":"Court 1","players":["Tsao","Hong"],"umpire":"W. Nur"},
+{"date":"2026-12-19","court":"Court 2","players":["Shao","Shek"],"umpire":"A. Syed"},
+{"date":"2026-12-19","court":"Court 3","players":["Inui","Gogineni"],"umpire":"W. Doosanthia"},
+{"date":"2026-12-19","court":"Court 2","players":["Marterer","Bailly"],"umpire":"E. Rahmat Mulyana"},
+{"date":"2026-12-19","court":"Court 1","players":["Aikawa","Arakawa","Shao","Shek"],"umpire":"H. Sekar Pandansari"},
+{"date":"2026-12-19","court":"Court 3","players":["Chang","Gogineni","Alcantara","Jeong"],"umpire":"H. Vo"}
 ]
