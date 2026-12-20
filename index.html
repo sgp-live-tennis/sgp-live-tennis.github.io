@@ -154,7 +154,7 @@ async function loadResults(){
 }
 function setNav(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW));document.getElementById('ttl').innerHTML='Singapore &middot; '+(VIEW==='live'?'Live Courts':'Results');document.getElementById('zm').style.display=VIEW==='live'?'':'none';}
 const THANKS='<div style="grid-column:1/-1;text-align:center;padding:4rem 2rem;border:1px solid rgba(255,255,255,.12);border-radius:1.2rem;background:rgba(255,255,255,.04)"><div style="font-size:4.5rem;font-weight:800;letter-spacing:.02em">Thank You</div><div style="font-size:2rem;font-weight:600;margin-top:1.2rem;color:#e8f0f6">to all Officials and Organizers</div><div style="font-size:1.3rem;margin-top:1.6rem;color:#9fb3c4">ITF World Tennis Tour Singapore &middot; W35 &middot; M25 &middot; W15 &middot; M15</div><div style="font-size:1.1rem;margin-top:.5rem;color:#9fb3c4">Kallang Tennis Hub &middot; December 2026</div></div>';
-const CLOSE_AT=Date.parse('2026-12-20T14:00:00+08:00');
+const CLOSE_AT=Date.parse('2026-12-20T11:30:00+08:00');
 const closeBoard=()=>{if(window.__sgpTimer)clearInterval(window.__sgpTimer);document.body.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem"><div><div style="font-size:3rem;font-weight:800">This live board has closed</div><div style="font-size:1.5rem;margin-top:1rem;color:#9fb3c4">Thank you to all Officials and Organizers &middot; ITF World Tennis Tour Singapore</div></div></div>';};
 let busy=false;
 async function load(){
